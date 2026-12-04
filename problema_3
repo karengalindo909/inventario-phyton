@@ -1,0 +1,36 @@
+
+# PROBLEMA 3
+
+#  matriz de inventario
+inventario = [
+    [101, "Cuadernos", 15, 30],
+    [102, "Esferos", 50, 20],
+    [103, "Carpetas", 8, 25],
+    [104, "Borradores", 12, 12],
+    [105, "Marcadores", 5, 18]
+]
+
+# 2 función para calcular la cantidad a pedir
+def calcular_reabastecimiento(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+# 3 matriz y mostrar los resultados
+print("REPORTE DE REABASTECIMIENTO")
+print("--------------------------------")
+
+for articulo in inventario:
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_reabastecimiento(stock_actual, stock_minimo)
+
+    print("Artículo:", nombre)
+    print("Cantidad exacta a pedir:", cantidad)
+    print("--------------------------------")
